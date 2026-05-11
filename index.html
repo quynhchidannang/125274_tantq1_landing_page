@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5GC Core - Viettel Networks</title>
+    <meta name="description" content="5G Core Network - Kiến trúc mạng lõi 5G thế hệ mới">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Be+Vietnam+Pro:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        :root {
+            --viettel: #EE0033;
+            --viettel-dark: #CC0029;
+            --navy: #0D1A2E;
+            --navy-light: #1A1F3A;
+            --cyan: #00D4FF;
+            --purple: #7C3AED;
+            --light-bg: #F8F9FB;
+            --text-main: #0F172A;
+            --text-muted: #64748B;
+            --white: #FFFFFF;
+        }
+        
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
+            background: var(--navy);
+            line-height: 1.6;
+        }
+        h1, h2, h3 { font-family: 'Be Vietnam Pro', sans-serif; }
+        
+        /* === HEADER === */
+        header {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            background: rgba(13, 26, 46, 0.92);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            padding: 1rem 2rem;
+        }
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .logo {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            font-weight: 800;
+            font-size: 1.4rem;
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .logo-dot { color: var(--viettel); }
+        nav { display: flex; gap: 2rem; }
+        nav a {
+            color: rgba(255,255,255,0.9);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        nav a:hover { color: var(--cyan); }
+        
+        /* === HERO === */
+        .hero {
+            min-height: 100vh;
+            background: var(--navy);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 8rem 2rem 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -200px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(238,0,51,0.18) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -300px;
+            right: -100px;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0,212,255,0.08) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .hero-content { position: relative; z-index: 1; max-width: 900px; }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(238,0,51,0.12);
+            border: 1px solid rgba(238,0,51,0.25);
+            color: var(--viettel);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+        }
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 900;
+            color: var(--white);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+        .hero h1 span { color: var(--viettel); }
+        .hero-sub {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            color: rgba(255,255,255,0.9);
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+        }
+        .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+        .btn-primary {
+            background: var(--viettel);
+            color: var(--white);
+            padding: 1rem 2.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .btn-primary:hover { background: var(--viettel-dark); transform: translateY(-2px); }
+        .btn-outline {
+            border: 2px solid rgba(255,255,255,0.15);
+            color: var(--white);
+            padding: 1rem 2.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        .btn-outline:hover { border-color: var(--cyan); color: var(--cyan); }
+        
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: clamp(2rem, 5vw, 4rem);
+            margin-top: 4rem;
+            padding-top: 3rem;
+            border-top: 1px solid rgba(255,255,255,0.06);
+        }
+        .hero-stat { text-align: center; }
+        .hero-stat-num {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--cyan), var(--purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-stat-label { color: rgba(255,255,255,0.9); font-size: 0.85rem; margin-top: 0.3rem; }
+        
+        /* === SECTIONS === */
+        .section { padding: clamp(4rem, 8vw, 6rem) 2rem; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .section-title { text-align: center; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+        .section-title h2 {
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+        .section-title p { color: rgba(255,255,255,0.9); font-size: 1.05rem; max-width: 580px; margin: 0 auto; }
+        
+        /* FEATURES */
+        .sec-features { background: linear-gradient(180deg, var(--navy) 0%, #0F1A2E 100%); }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        .feature-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--viettel), var(--purple));
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+        .feature-card:hover { transform: translateY(-6px); border-color: rgba(238,0,51,0.25); }
+        .feature-card:hover::before { opacity: 1; }
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(238,0,51,0.15);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--white);
+            letter-spacing: 0.05em;
+        }
+        .feature-card h3 { font-size: 1.2rem; font-weight: 700; color: var(--white); margin-bottom: 0.75rem; }
+        .feature-card p { color: rgba(255,255,255,0.9); font-size: 0.95rem; line-height: 1.65; }
+        
+        /* ARCHITECTURE */
+        .sec-arch { background: var(--navy-light); }
+        .arch-diagram {
+            background: rgba(0,0,0,0.25);
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 24px;
+            padding: clamp(2rem, 4vw, 3rem);
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .arch-row {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .arch-node {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.09);
+            border-radius: 16px;
+            padding: 1.25rem 1.75rem;
+            text-align: center;
+            min-width: 140px;
+            transition: all 0.3s;
+        }
+        .arch-node:hover { border-color: var(--cyan); transform: scale(1.04); }
+        .arch-node-icon { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.6rem; color: var(--white); letter-spacing: 0.05em; }
+        .arch-node h4 { color: var(--white); font-size: 0.95rem; font-weight: 600; margin-bottom: 0.2rem; }
+        .arch-node span { color: rgba(255,255,255,0.9); font-size: 0.75rem; }
+        .arch-node.primary { background: rgba(238,0,51,0.1); border-color: rgba(238,0,51,0.28); }
+        .arch-connector { display: flex; justify-content: center; color: rgba(255,255,255,0.9); font-size: 1.4rem; }
+        
+        /* STATS */
+        .sec-stats { background: linear-gradient(180deg, var(--navy-light) 0%, var(--navy) 100%); }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+        .stat-card {
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 20px;
+        }
+        .stat-num {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 3.2rem);
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--cyan) 0%, var(--viettel) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+        }
+        .stat-unit { font-size: 1.4rem; opacity: 0.6; }
+        .stat-label { color: rgba(255,255,255,0.9); margin-top: 0.75rem; font-size: 0.95rem; }
+        
+        /* CAPABILITIES */
+        .sec-cap { background: var(--navy); }
+        .cap-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 1.25rem;
+        }
+        .cap-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.25rem;
+            padding: 1.5rem;
+            background: rgba(255,255,255,0.03);
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.3s;
+        }
+        .cap-item:hover { border-color: rgba(0,212,255,0.25); }
+        .cap-check {
+            width: 28px; height: 28px;
+            background: rgba(0,212,255,0.12);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--cyan);
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+        .cap-item h4 { color: var(--white); font-weight: 600; margin-bottom: 0.25rem; font-size: 0.95rem; }
+        .cap-item p { color: rgba(255,255,255,0.9); font-size: 0.88rem; }
+        
+        /* CTA */
+        .sec-cta {
+            background: linear-gradient(135deg, var(--viettel) 0%, #7A0018 40%, var(--navy) 100%);
+            text-align: center;
+            padding: clamp(5rem, 10vw, 8rem) 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .sec-cta::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle at center, rgba(0,0,0,0.15) 0%, transparent 65%);
+        }
+        .cta-content { position: relative; z-index: 1; }
+        .sec-cta h2 {
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            font-weight: 900;
+            color: var(--white);
+            margin-bottom: 1.25rem;
+        }
+        .sec-cta p { color: rgba(255,255,255,0.9); font-size: 1.15rem; margin-bottom: 2.5rem; }
+        
+        /* FOOTER */
+        footer {
+            background: var(--navy);
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding: 2.5rem 2rem;
+            text-align: center;
+        }
+        footer p { color: rgba(255,255,255,0.92); font-size: 0.88rem; }
+        footer span { color: var(--viettel); }
+        
+        /* REVEAL */
+        .reveal { opacity: 0; transform: translateY(28px); transition: all 0.65s ease; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        
+        /* RESPONSIVE */
+        @media (max-width: 640px) {
+            nav { display: none; }
+            .hero-stats { gap: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <div class="logo">Viettel<span class="logo-dot">|</span>Networks</div>
+            <nav>
+                <a href="#features">Tính năng</a>
+                <a href="#architecture">Kiến trúc</a>
+                <a href="#stats">Kết quả</a>
+                <a href="#contact">Liên hệ</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">5G Core Network</div>
+            <h1>Mạng lõi <span>5G</span> thế hệ mới</h1>
+            <p class="hero-sub">Kiến trúc mạng lõi 5G tiên tiến hỗ trợ eMBB, URLLC, mMTC. Nâng cao throughput, giảm latency, sẵn sàng tương lai.</p>
+            <div class="hero-btns">
+                <a href="#contact" class="btn-primary">Tài liệu chi tiết</a>
+                <a href="#architecture" class="btn-outline">Xem kiến trúc</a>
+            </div>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="hero-stat-num">10<span style="font-size:0.6em;opacity:0.7">Gbps</span></div>
+                    <div class="hero-stat-label">Peak Throughput</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-num" style="-webkit-text-fill-color: var(--viettel);">1<span style="font-size:0.6em;opacity:0.7">ms</span></div>
+                    <div class="hero-stat-label">Latency</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-num">1M<span style="font-size:0.6em;opacity:0.7">+</span></div>
+                    <div class="hero-stat-label">UEs Supported</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-num">99.99<span style="font-size:0.6em;opacity:0.7">%</span></div>
+                    <div class="hero-stat-label">Availability</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section sec-features" id="features">
+        <div class="container">
+            <div class="section-title reveal">
+                <h2>Tính năng nổi bật</h2>
+                <p>Service-Based Architecture (SBA) theo chuẩn 3GPP, các Network Functions tách rời, native cloud-native</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card reveal">
+                    <div class="feature-icon">SBA</div>
+                    <h3>Service-Based Architecture</h3>
+                    <p>Kiến trúc SBA chuẩn 3GPP, Network Functions giao tiếp qua HTTP/2 RESTful APIs</p>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon">CN</div>
+                    <h3>Cloud-Native Design</h3>
+                    <p>Containerized NFs, Kubernetes orchestration, auto-scaling theo lưu lượng</p>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon">NS</div>
+                    <h3>Network Slicing</h3>
+                    <p>Multiple network slices với SLA riêng cho từng use case: eMBB, URLLC, mMTC</p>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon">SEC</div>
+                    <h3>Enhanced Security</h3>
+                    <p>Zuul firewall, mTLS between NFs, IPSec encryption, AI anomaly detection</p>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon">AN</div>
+                    <h3>Real-time Analytics</h3>
+                    <p>Monitoring KPIs, automatic alarm, predictive maintenance với ML models</p>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon">CUPS</div>
+                    <h3>CUPS Architecture</h3>
+                    <p>Control & User Plane Separation - scaling independent, tối ưu resource</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section sec-arch" id="architecture">
+        <div class="container">
+            <div class="section-title reveal">
+                <h2>Kiến trúc hệ thống</h2>
+                <p>Mô hình 5GC Core với các Network Functions chính</p>
+            </div>
+            <div class="arch-diagram reveal">
+                <div class="arch-row">
+                    <div class="arch-node">
+                        <div class="arch-node-icon">gNB</div>
+                        <h4>gNB</h4>
+                        <span>5G Radio</span>
+                    </div>
+                    <div class="arch-node">
+                        <div class="arch-node-icon">ng-eNB</div>
+                        <h4>ng-eNB</h4>
+                        <span>4G Upgrade</span>
+                    </div>
+                </div>
+                <div class="arch-connector">|</div>
+                <div class="arch-row">
+                    <div class="arch-node primary">
+                        <div class="arch-node-icon">AMF</div>
+                        <h4>AMF</h4>
+                        <span>Access & Mobility</span>
+                    </div>
+                    <div class="arch-node">
+                        <div class="arch-node-icon">SMF</div>
+                        <h4>SMF</h4>
+                        <span>Session Mgmt</span>
+                    </div>
+                    <div class="arch-node">
+                        <div class="arch-node-icon">UPF</div>
+                        <h4>UPF</h4>
+                        <span>User Plane</span>
+                    </div>
+                </div>
+                <div class="arch-connector">|</div>
+                <div class="arch-row">
+                    <div class="arch-node">
+                        <div class="arch-node-icon">UDM</div>
+                        <h4>UDM</h4>
+                        <span>Unified Data</span>
+                    </div>
+                    <div class="arch-node">
+                        <div class="arch-node-icon">NRF</div>
+                        <h4>NRF</h4>
+                        <span>NF Repository</span>
+                    </div>
+                    <div class="arch-node">
+                        <div class="arch-node-icon">AUSF</div>
+                        <h4>AUSF</h4>
+                        <span>Authentication</span>
+                    </div>
+                    <div class="arch-node">
+                        <div class="arch-node-icon">PCF</div>
+                        <h4>PCF</h4>
+                        <span>Policy Control</span>
+                    </div>
+                    <div class="arch-node">
+                        <div class="arch-node-icon">NSSF</div>
+                        <h4>NSSF</h4>
+                        <span>Network Slice</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section sec-stats" id="stats">
+        <div class="container">
+            <div class="section-title reveal">
+                <h2>Kết quả triển khai</h2>
+                <p>Performance metrics sau khi triển khai 5GC Core</p>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card reveal">
+                    <div class="stat-num">380<span class="stat-unit">%</span></div>
+                    <div class="stat-label">Capacity tăng</div>
+                </div>
+                <div class="stat-card reveal">
+                    <div class="stat-num">99.99<span class="stat-unit">%</span></div>
+                    <div class="stat-label">Network Availability</div>
+                </div>
+                <div class="stat-card reveal">
+                    <div class="stat-num">50<span class="stat-unit">%</span></div>
+                    <div class="stat-label">OPEX giảm</div>
+                </div>
+                <div class="stat-card reveal">
+                    <div class="stat-num" style="font-size:2.5rem">~</div>
+                    <div class="stat-label">Fast Deployment</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section sec-cap">
+        <div class="container">
+            <div class="section-title reveal">
+                <h2>Năng lực kỹ thuật</h2>
+                <p>Đội ngũ kỹ sư ViettelNetworks vận hành 24/7</p>
+            </div>
+            <div class="cap-list">
+                <div class="cap-item reveal">
+                    <div class="cap-check">ok</div>
+                    <div>
+                        <h4>3GPP R16/R17 Support</h4>
+                        <p>Tuân thủ chuẩn quốc tế, upgradeable</p>
+                    </div>
+                </div>
+                <div class="cap-item reveal">
+                    <div class="cap-check">ok</div>
+                    <div>
+                        <h4>Multi-vendor Integration</h4>
+                        <p>Tích hợp Ericsson, Nokia, Huawei</p>
+                    </div>
+                </div>
+                <div class="cap-item reveal">
+                    <div class="cap-check">ok</div>
+                    <div>
+                        <h4>Disaster Recovery</h4>
+                        <p>Backup site automatic failover</p>
+                    </div>
+                </div>
+                <div class="cap-item reveal">
+                    <div class="cap-check">ok</div>
+                    <div>
+                        <h4>Manhattan Scale</h4>
+                        <p>10M+ UEs per region</p>
+                    </div>
+                </div>
+                <div class="cap-item reveal">
+                    <div class="cap-check">ok</div>
+                    <div>
+                        <h4>5G LAN / TSN</h4>
+                        <p>Industrial use cases</p>
+                    </div>
+                </div>
+                <div class="cap-item reveal">
+                    <div class="cap-check">ok</div>
+                    <div>
+                        <h4>MEC Integration</h4>
+                        <p>Edge computing ultra-low latency</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section sec-cta" id="contact">
+        <div class="cta-content reveal">
+            <h2>Sẵn sàng nâng cấp 5G Core?</h2>
+            <p>Liên hệ đội ngũ kỹ thuật ViettelNetworks để được tư vấn</p>
+            <a href="#" class="btn-primary">Liên hệ ngay</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>ViettelNetworks 5GC Core Platform</p>
+    </footer>
+
+    
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(function(el) { observer.observe(el); });
+    });
+    </script>
+</body>
+</html>
